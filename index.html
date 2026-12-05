@@ -3,346 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебный интернет-магазин гаджетов и аксессуаров: преимущества, популярные товары, отзывы и ответы на вопросы.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ТехноЛавка — учебный интернет-магазин гаджетов">
-  <meta property="og:description" content="Учебный интернет-магазин гаджетов и аксессуаров: преимущества, популярные товары, отзывы и ответы на вопросы.">
-  <meta property="og:url" content="https://Saintlafree.github.io/kr1-html-css-shop/">
-  <meta property="og:image" content="https://Saintlafree.github.io/kr1-html-css-shop/images/preview.jpg">
-  <title>ТехноЛавка — учебный интернет-магазин гаджетов</title>
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Спасательное снаряжение — главная</title>
+  <meta name="description" content="Интернет-магазин спасательного снаряжения: жилеты, круги, концы Александрова, аптечки, сигнальные средства.">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
-
-  <header class="site-header" id="top">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">
-        <span class="site-header__logo-mark" aria-hidden="true">ТЛ</span>
-        ТехноЛавка
-      </a>
-
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html">Спасательное снаряжение</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заявка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
+          <li><a href="index.html" class="site-nav__link site-nav__link--active">Главная</a></li>
+          <li><a href="catalog.html" class="site-nav__link">Каталог</a></li>
+          <li><a href="product.html" class="site-nav__link">Товар</a></li>
+          <li><a href="order.html" class="site-nav__link">Заказ</a></li>
+          <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="page" id="main">
+  <main>
     <section class="hero">
-      <div class="hero__content">
-        <p class="hero__eyebrow">Учебный интернет-магазин</p>
-        <h1 class="hero__title">Гаджеты, которые делают день удобнее</h1>
-        <p class="hero__text">
-          Наушники, колонки, умные часы и аксессуары с понятными характеристиками
-          и быстрой заявкой без регистрации.
-        </p>
-        <div class="hero__actions">
-          <a class="button button--primary button--large" href="catalog.html">Перейти в каталог</a>
-          <a class="button button--secondary button--large" href="#popular">Популярные товары</a>
-        </div>
+      <div class="container hero__inner">
+        <h1 class="hero__title">Надёжное спасательное снаряжение</h1>
+        <p class="hero__text">Жилеты, круги, канаты, аптечки и сигнальные средства для безопасности на воде и в экстренных ситуациях.</p>
+        <a class="button" href="catalog.html">Перейти в каталог</a>
       </div>
-      <img class="hero__image" src="images/hero.svg" alt="Иллюстрация: смартфон, наушники и умные часы" width="480" height="360">
     </section>
 
-    <section class="section" id="advantages">
-      <h2 class="section__title">Почему выбирают нас</h2>
-      <ul class="advantages-list">
-        <li class="advantages-list__item">
-          <span class="advantages-list__icon" aria-hidden="true">🚚</span>
-          <h3 class="advantages-list__title">Доставка от 1 дня</h3>
-          <p class="advantages-list__text">Курьером по Москве или в пункт выдачи по всей России.</p>
-        </li>
-        <li class="advantages-list__item">
-          <span class="advantages-list__icon" aria-hidden="true">🛡️</span>
-          <h3 class="advantages-list__title">Гарантия 12 месяцев</h3>
-          <p class="advantages-list__text">Официальная гарантия на всю технику в каталоге.</p>
-        </li>
-        <li class="advantages-list__item">
-          <span class="advantages-list__icon" aria-hidden="true">💬</span>
-          <h3 class="advantages-list__title">Консультация</h3>
-          <p class="advantages-list__text">Поможем подобрать товар под ваши задачи и бюджет.</p>
-        </li>
-        <li class="advantages-list__item">
-          <span class="advantages-list__icon" aria-hidden="true">↩️</span>
-          <h3 class="advantages-list__title">Возврат 14 дней</h3>
-          <p class="advantages-list__text">Если товар не подошёл, вернём деньги без лишних вопросов.</p>
-        </li>
-      </ul>
+    <section class="section section--alt" id="advantages">
+      <div class="container">
+        <h2 class="section__title">Почему выбирают нас</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3 class="feature-card__title">Сертифицированные товары</h3>
+            <p class="feature-card__text">Всё снаряжение соответствует требованиям безопасности.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-card__title">Быстрая доставка</h3>
+            <p class="feature-card__text">Отправляем заказы по всей России в течение 1–2 дней.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-card__title">Помощь в подборе</h3>
+            <p class="feature-card__text">Подскажем, что подойдёт для ваших условий.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="popular">
-      <div class="section__header">
+      <div class="container">
         <h2 class="section__title">Популярные товары</h2>
-        <a class="section__link" href="catalog.html">Весь каталог &rarr;</a>
-      </div>
+        <div class="products-grid">
+          <article class="product-card product-card--hit">
+            <span class="product-card__badge product-card__badge--hit">Хит</span>
+            <img class="product-card__image" src="images/vest.png" alt="Спасательный жилет" width="400" height="180">
+            <h3 class="product-card__title">Спасательный жилет</h3>
+            <p class="product-card__text">Универсальный жилет с регулируемыми ремнями и свистком.</p>
+            <p class="product-card__price">2 500 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
 
-      <div class="products-grid">
-        <article class="product-card product-card--featured">
-          <span class="product-card__badge product-card__badge--hit">Хит</span>
-          <img class="product-card__image" src="images/headphones.svg" alt="Наушники «Звук Pro»" width="400" height="300" loading="lazy">
-          <p class="product-card__category">Аудио</p>
-          <h3 class="product-card__title">Наушники «Звук Pro»</h3>
-          <p class="product-card__description">Беспроводные наушники с шумоподавлением и до 30 часов работы.</p>
-          <p class="product-card__price">7 990 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Наушники «Звук Pro»">
-              Заказать
-            </button>
-          </div>
-        </article>
+          <article class="product-card product-card--new">
+            <span class="product-card__badge product-card__badge--new">Новинка</span>
+            <img class="product-card__image" src="images/circle.png" alt="Спасательный круг" width="400" height="180">
+            <h3 class="product-card__title">Спасательный круг</h3>
+            <p class="product-card__text">Круг с леером и светоотражающими элементами.</p>
+            <p class="product-card__price">1 800 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
 
-        <article class="product-card">
-          <span class="product-card__badge product-card__badge--new">Новинка</span>
-          <img class="product-card__image" src="images/speaker.svg" alt="Колонка «Волна»" width="400" height="300" loading="lazy">
-          <p class="product-card__category">Аудио</p>
-          <h3 class="product-card__title">Колонка «Волна»</h3>
-          <p class="product-card__description">Портативная колонка с защитой от воды IPX7 и мощным басом.</p>
-          <p class="product-card__price">4 490 ₽</p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Колонка «Волна»">
-              Заказать
-            </button>
-          </div>
-        </article>
-
-        <article class="product-card product-card--discount">
-          <span class="product-card__badge product-card__badge--discount">Скидка</span>
-          <img class="product-card__image" src="images/watch.svg" alt="Умные часы «Пульс»" width="400" height="300" loading="lazy">
-          <p class="product-card__category">Гаджеты</p>
-          <h3 class="product-card__title">Умные часы «Пульс»</h3>
-          <p class="product-card__description">Пульсометр, шагомер, уведомления и неделя без подзарядки.</p>
-          <p class="product-card__price">7 990 ₽ <span class="visually-hidden">Цена без скидки: </span><s class="product-card__old-price">9 990 ₽</s></p>
-          <div class="product-card__actions">
-            <a class="button button--secondary" href="product.html">Подробнее</a>
-            <button class="button button--primary product-card__button" type="button" data-product="Умные часы «Пульс»">
-              Заказать
-            </button>
-          </div>
-        </article>
+          <article class="product-card product-card--sale">
+            <span class="product-card__badge product-card__badge--sale">Скидка</span>
+            <img class="product-card__image" src="images/rope.png" alt="Конец Александрова" width="400" height="180">
+            <h3 class="product-card__title">Конец Александрова</h3>
+            <p class="product-card__text">Спасательный канат с поплавком для подачи утопающему.</p>
+            <p class="product-card__price">1 200 руб.</p>
+            <a class="button product-card__button" href="product.html">Подробнее</a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="reviews">
-      <h2 class="section__title">Отзывы покупателей</h2>
-      <div class="reviews">
-        <article class="review">
-          <p class="review__rating" aria-label="Оценка 5 из 5">★★★★★</p>
-          <p class="review__text">«Наушники «Звук Pro» отлично глушат шум в метро. Доставили на следующий день.»</p>
-          <p class="review__author">Анна, Москва</p>
-        </article>
-        <article class="review">
-          <p class="review__rating" aria-label="Оценка 4 из 5">★★★★☆</p>
-          <p class="review__text">«Колонка громкая, пережила дождь на даче. Хотелось бы чехол в комплекте.»</p>
-          <p class="review__author">Игорь, Тверь</p>
-        </article>
-        <article class="review">
-          <p class="review__rating" aria-label="Оценка 5 из 5">★★★★★</p>
-          <p class="review__text">«Менеджер помог выбрать часы под бег, по акции получилось дешевле.»</p>
-          <p class="review__author">Марина, Казань</p>
-        </article>
-      </div>
-      <p class="section__note">Отзывы приведены как пример оформления блока в учебном проекте.</p>
-    </section>
-
-    <section class="section" id="faq">
-      <h2 class="section__title">Вопросы и ответы</h2>
-      <div class="faq">
-        <details class="faq__item">
-          <summary class="faq__question">Как оформить заказ?</summary>
-          <p class="faq__answer">Нажмите «Заказать» в карточке товара или заполните форму на странице <a href="order.html">оформления заявки</a>. Менеджер перезвонит и подтвердит заказ.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Сколько стоит доставка?</summary>
-          <p class="faq__answer">Самовывоз бесплатный, курьер по Москве — 390 ₽, при заказе от 5000 ₽ доставка бесплатная. Подробнее — в таблице на странице заявки.</p>
-        </details>
-        <details class="faq__item">
-          <summary class="faq__question">Можно ли вернуть товар?</summary>
-          <p class="faq__answer">Да, в течение 14 дней, если сохранены упаковка и товарный вид.</p>
-        </details>
+    <section class="section section--alt" id="contacts">
+      <div class="container cta">
+        <h2 class="cta__title">Нужна помощь в выборе?</h2>
+        <p class="cta__text">Оставьте заявку — мы свяжемся с вами и поможем подобрать снаряжение.</p>
+        <a class="button" href="order.html">Оставить заявку</a>
       </div>
     </section>
-
-    <aside class="aside-info">
-      <h2 class="aside-info__title">Акция недели</h2>
-      <p class="aside-info__text">
-        Скидка 20% на умные часы «Пульс» и беспроводную мышь «Точка».
-        Товары со скидкой отмечены красным бейджем.
-      </p>
-      <a class="button button--primary" href="catalog.html#gadgets">Смотреть товары</a>
-    </aside>
   </main>
 
-  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <div class="order-dialog__header">
-      <h2 class="order-dialog__title" id="order-dialog-title">Быстрая заявка</h2>
-      <p class="order-dialog__product" id="order-dialog-product" hidden></p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Спасательное снаряжение. Учебный проект.</p>
+      <p><a href="contacts.html">Контакты</a></p>
     </div>
-
-    <form class="order-form" id="order-form" action="#" method="post" novalidate data-validate data-success="success-message">
-      <input id="selected-product" name="selected-product" type="hidden">
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input
-          class="order-form__input"
-          id="order-name"
-          name="name"
-          type="text"
-          placeholder="Введите ваше имя"
-          minlength="2"
-          autocomplete="given-name"
-          required
-        >
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-email">E-mail <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input
-          class="order-form__input"
-          id="order-email"
-          name="email"
-          type="email"
-          placeholder="example@mail.ru"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
-        <input
-          class="order-form__input"
-          id="order-phone"
-          name="phone"
-          type="tel"
-          inputmode="tel"
-          placeholder="+7 (900) 000-00-00"
-          pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
-          autocomplete="tel"
-          aria-describedby="order-phone-hint"
-          required
-        >
-        <small class="order-form__hint" id="order-phone-hint">Формат: +7 (900) 000-00-00</small>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-date">Дата связи</label>
-        <input
-          class="order-form__input"
-          id="order-date"
-          name="date"
-          type="date"
-        >
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-topic">Тема заявки <span class="order-form__required" aria-hidden="true">*</span></label>
-        <select class="order-form__select" id="order-topic" name="topic" required>
-          <option value="">Выберите тему</option>
-          <option value="product">Заказ товара</option>
-          <option value="consultation">Консультация</option>
-          <option value="delivery">Доставка</option>
-        </select>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-comment">Комментарий</label>
-        <textarea
-          class="order-form__textarea"
-          id="order-comment"
-          name="comment"
-          rows="3"
-          maxlength="500"
-          placeholder="Укажите дополнительную информацию"
-        ></textarea>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__checkbox-label">
-          <input
-            class="order-form__checkbox"
-            id="order-agreement"
-            name="agreement"
-            type="checkbox"
-            required
-          >
-          Я согласен на обработку данных
-        </label>
-      </div>
-
-      <p class="order-form__note">Поля, отмеченные <span aria-hidden="true">*</span> звёздочкой, обязательны.</p>
-
-      <div class="order-form__actions">
-        <button class="button button--secondary" type="button" id="close-order-dialog">
-          Закрыть
-        </button>
-        <button class="button button--primary" type="submit">
-          Отправить заявку
-        </button>
-      </div>
-    </form>
-  </dialog>
-
-  <p class="success-message" id="success-message" role="status" hidden>
-    Форма успешно отправлена! Менеджер свяжется с вами в течение рабочего дня.
-  </p>
-
-  <footer class="site-footer" id="contacts">
-    <div class="site-footer__inner">
-      <section class="site-footer__column">
-        <h2 class="site-footer__title">ТехноЛавка</h2>
-        <p class="site-footer__text">Учебный интернет-магазин гаджетов и аксессуаров.</p>
-        <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
-      </section>
-
-      <section class="site-footer__column">
-        <h2 class="site-footer__title">Покупателям</h2>
-        <ul class="site-footer__list">
-          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
-          <li><a class="site-footer__link" href="order.html">Оформить заявку</a></li>
-          <li><a class="site-footer__link" href="index.html#faq">Вопросы и ответы</a></li>
-        </ul>
-      </section>
-
-      <section class="site-footer__column">
-        <h2 class="site-footer__title">Контакты</h2>
-        <ul class="site-footer__list">
-          <li><a class="site-footer__link" href="tel:+79000000000">+7 (900) 000-00-00</a></li>
-          <li><a class="site-footer__link" href="mailto:info@example.com">info@example.com</a></li>
-          <li><a class="site-footer__link" href="contacts.html">Все контакты</a></li>
-        </ul>
-      </section>
-    </div>
-
-    <p class="site-footer__author">
-      Дисциплина «Фронтенд и бэкенд разработка» · Выполнил: Куксов Денис Сергеевич, группа ЭФБО-14-25
-    </p>
   </footer>
 
-  <a class="to-top" href="#top" aria-label="Наверх">&uarr;</a>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">↑</button>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

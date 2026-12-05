@@ -1,120 +1,118 @@
-// =========================================================
-// ТехноЛавка — минимальный JavaScript для КР №1.
-// 1. Открытие и закрытие модального окна заявки.
-// 2. Базовая проверка форм перед «отправкой» (backend пока не подключён).
-// Автор: Куксов Денис Сергеевич, ЭФБО-14-25
-// =========================================================
+document.addEventListener('DOMContentLoaded', function () {
+  /* ===== Утилиты ===== */
+  function showError(input, message) {
+    if (!input) return;
+    input.classList.add('input--error');
+    const group = input.closest('.form__group') || input.closest('fieldset') || input.parentElement;
+    const errorEl = group ? group.querySelector('.form-error') : null;
+    if (errorEl) errorEl.textContent = message;
+  }
 
-// ---------- 1. Модальное окно ----------
+  function clearErrors(form) {
+    form.querySelectorAll('.form-error').forEach(function (el) { el.textContent = ''; });
+    form.querySelectorAll('.input--error').forEach(function (el) { el.classList.remove('input--error'); });
+  }
 
-// Получаем модальное окно по id. На страницах без модального окна будет null.
-const orderDialog = document.getElementById('order-dialog');
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isPhone(v) { return /^[\+\d\s\-\(\)]{10,}$/.test(v); }
 
-if (orderDialog) {
-  // Все кнопки «Заказать», у которых есть data-атрибут с названием товара.
-  const orderButtons = document.querySelectorAll('[data-product]');
-
-  // Кнопка «Закрыть» внутри модального окна.
-  const closeDialogButton = document.getElementById('close-order-dialog');
-
-  // Скрытое поле, в которое записывается выбранный товар.
-  const selectedProductInput = document.getElementById('selected-product');
-
-  // Строка под заголовком окна, где показываем выбранный товар.
-  const dialogProduct = document.getElementById('order-dialog-product');
-
-  orderButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      // Получаем название товара из data-атрибута.
-      const productName = button.dataset.product;
-
-      // Записываем название товара в скрытое поле формы.
-      selectedProductInput.value = productName;
-
-      // Показываем пользователю, какой товар он заказывает.
-      dialogProduct.textContent = `Товар: ${productName}`;
-      dialogProduct.hidden = false;
-
-      // Открываем модальное окно.
-      orderDialog.showModal();
+  /* ===== Кнопка «Наверх» ===== */
+  const backBtn = document.getElementById('back-to-top');
+  if (backBtn) {
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) backBtn.classList.add('back-to-top--visible');
+      else backBtn.classList.remove('back-to-top--visible');
     });
-  });
+    backBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
-  // Закрываем модальное окно по кнопке «Закрыть».
-  closeDialogButton.addEventListener('click', () => {
-    orderDialog.close();
-  });
+  /* ===== Форма обратной связи ===== */
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors(contactForm);
 
-  // Закрываем окно кликом по затемнённому фону вокруг него.
-  orderDialog.addEventListener('click', (event) => {
-    if (event.target === orderDialog) {
-      orderDialog.close();
-    }
-  });
-}
+      const name = contactForm.querySelector('#contact-name');
+      const email = contactForm.querySelector('#contact-email');
+      const message = contactForm.querySelector('#contact-message');
+      let ok = true;
 
-// ---------- 2. Проверка форм ----------
+      if (name.value.trim().length < 2) {
+        showError(name, 'Введите имя (минимум 2 символа)'); ok = false;
+      }
+      if (!isEmail(email.value.trim())) {
+        showError(email, 'Введите корректный email'); ok = false;
+      }
+      if (message.value.trim().length < 10) {
+        showError(message, 'Сообщение должно быть не менее 10 символов'); ok = false;
+      }
 
-// Обрабатываем все формы с атрибутом data-validate:
-// форму в модальном окне, форму заявки (order.html) и форму обратной связи (contacts.html).
-const forms = document.querySelectorAll('form[data-validate]');
-
-forms.forEach((form) => {
-  // id сообщения об успехе хранится в атрибуте data-success.
-  const successMessage = document.getElementById(form.dataset.success);
-
-  // Модальное окно, если форма находится внутри него.
-  const parentDialog = form.closest('dialog');
-
-  // Поля, которые участвуют в проверке.
-  const fields = Array.from(form.elements).filter((element) => element.willValidate);
-
-  // Как только пользователь исправил поле, убираем подсветку ошибки.
-  fields.forEach((field) => {
-    field.addEventListener('input', () => {
-      if (field.hasAttribute('aria-invalid') && field.checkValidity()) {
-        field.removeAttribute('aria-invalid');
+      if (ok) {
+        alert('Сообщение отправлено! Мы свяжемся с вами.');
+        contactForm.reset();
       }
     });
-  });
+  }
 
-  form.addEventListener('submit', (event) => {
-    // Отменяем стандартную отправку формы, потому что backend пока не подключён.
-    event.preventDefault();
+  /* ===== Форма заявки order.html ===== */
+  const orderForm = document.getElementById('order-page-form');
+  if (orderForm) {
+    const productSel = orderForm.querySelector('#op-product');
+    const qtyInput = orderForm.querySelector('#op-qty');
+    const summaryProduct = document.getElementById('summary-product');
+    const summaryQty = document.getElementById('summary-qty');
+    const summaryDelivery = document.getElementById('summary-delivery');
 
-    // Сбрасываем предыдущие признаки ошибок.
-    fields.forEach((field) => field.removeAttribute('aria-invalid'));
-
-    // Проверяем встроенные HTML-ограничения формы (required, type, pattern, minlength).
-    if (!form.checkValidity()) {
-      fields.forEach((field) => {
-        if (!field.checkValidity()) {
-          field.setAttribute('aria-invalid', 'true');
-        }
-      });
-
-      // Показываем стандартные сообщения браузера.
-      form.reportValidity();
-      return;
+    function updateSummary() {
+      if (summaryProduct && productSel) {
+        const opt = productSel.options[productSel.selectedIndex];
+        summaryProduct.textContent = productSel.value ? opt.text : 'не выбран';
+      }
+      if (summaryQty && qtyInput) summaryQty.textContent = qtyInput.value || '1';
+      if (summaryDelivery) {
+        const checked = orderForm.querySelector('input[name="delivery"]:checked');
+        const map = { pickup: 'самовывоз', courier: 'курьером по Москве', post: 'почтой России' };
+        summaryDelivery.textContent = checked ? map[checked.value] : 'самовывоз';
+      }
     }
 
-    // Очищаем форму.
-    form.reset();
+    orderForm.addEventListener('change', updateSummary);
+    orderForm.addEventListener('input', updateSummary);
 
-    // Закрываем модальное окно, если форма была в нём.
-    if (parentDialog) {
-      parentDialog.close();
-    }
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors(orderForm);
 
-    // Показываем сообщение об успешной отправке и прокручиваем к нему.
-    if (successMessage) {
-      successMessage.hidden = false;
-      successMessage.scrollIntoView({ block: 'center' });
-    }
-  });
+      const name = orderForm.querySelector('#op-name');
+      const phone = orderForm.querySelector('#op-phone');
+      const email = orderForm.querySelector('#op-email');
+      const qty = orderForm.querySelector('#op-qty');
+      const consent = orderForm.querySelector('#op-consent');
+      let ok = true;
 
-  // При очистке формы (кнопка type="reset" или form.reset()) убираем подсветку ошибок.
-  form.addEventListener('reset', () => {
-    fields.forEach((field) => field.removeAttribute('aria-invalid'));
-  });
+      if (name.value.trim().length < 2) { showError(name, 'Введите имя'); ok = false; }
+      if (!isPhone(phone.value.trim())) { showError(phone, 'Введите корректный телефон'); ok = false; }
+      if (!isEmail(email.value.trim())) { showError(email, 'Введите корректный email'); ok = false; }
+      if (!productSel.value) { showError(productSel, 'Выберите товар'); ok = false; }
+      if (!qty.value || Number(qty.value) < 1) { showError(qty, 'Количество должно быть не меньше 1'); ok = false; }
+      if (!consent.checked) {
+        const group = consent.closest('.form__group');
+        const errEl = group ? group.querySelector('.form-error') : null;
+        if (errEl) errEl.textContent = 'Необходимо согласие на обработку данных';
+        consent.classList.add('input--error');
+        ok = false;
+      }
+
+      if (ok) {
+        alert('Заявка отправлена! Менеджер свяжется с вами.');
+        orderForm.reset();
+        updateSummary();
+      }
+    });
+
+    updateSummary();
+  }
 });
